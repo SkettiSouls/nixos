@@ -11,6 +11,7 @@
       boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
       boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ "kvm-amd" ];
+      boot.kernel.sysctl = { "vm.swappiness" = 20; };
       boot.extraModulePackages = [ ];
 
       # TODO 0: Disko?
@@ -41,7 +42,10 @@
       };
 
       # 48G on Games drive
-      swapDevices = [{ device = "/dev/disk/by-label/SWAP"; }];
+      swapDevices = [{
+          device = "/dev/disk/by-label/SWAP";
+          options = [ "discard" ];
+      }];
 
       # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
       # (the default) this is the recommended approach. When using systemd-networkd it's
