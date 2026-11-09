@@ -13,6 +13,10 @@
       boot.kernelModules = [ "kvm-amd" ];
       boot.kernel.sysctl = { "vm.swappiness" = 20; };
       boot.extraModulePackages = [ ];
+      boot.extraModprobeConfig = ''
+        options snd slots=snd-hda-intel
+        options snd-hda-intel enable=0,0,1
+      '';
 
       # TODO 0: Disko?
       fileSystems = {
