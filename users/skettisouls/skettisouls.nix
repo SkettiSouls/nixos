@@ -12,7 +12,7 @@
         eza
         git
         lazygit
-        neovim
+        kakoune
       ];
 
       wrappers = {

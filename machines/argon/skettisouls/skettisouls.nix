@@ -8,6 +8,7 @@ in
   flake.machines.argon.users.skettisouls = {
     packages = with pkgs; [
       wrappers.niri
+      wrappers.neovim
       regolith.rebuild
 
       keepassxc

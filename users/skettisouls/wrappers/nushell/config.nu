@@ -36,7 +36,7 @@ alias lla = ls -la
 alias icat = kitten icat
 
 load-env {
-  "EDITOR": "nvim",
+  "EDITOR": "kak",
 }
 
 $env.config = {
