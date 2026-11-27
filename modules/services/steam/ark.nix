@@ -6,7 +6,7 @@ top@{ config, ... }:
       imports = [ top.config.flake.modules.nixos.steam-dedicated ];
 
       services.steam-dedicated.ark = {
-        enable = true;
+        enable = false;
         port = 7777;
         appId = 376030;
 
