@@ -6,7 +6,6 @@
       imports = [ config.flake.modules.nixos.steam ];
       config = {
         boot.initrd.kernelModules = [ "ntsync" "hid-universal-pidff" ];
-        nixpkgs.config.permittedInsecurePackages = [ "nexusmods-app-0.21.1" ];
 
         environment.systemPackages = with pkgs; [
           boxflat

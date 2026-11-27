@@ -17,7 +17,6 @@ in
       bolt-launcher
       datefudge
       unstable.vintagestory
-      nexusmods-app
     ];
 
     shell = lib.mkForce "${wrappers.bash}/bin/bash";

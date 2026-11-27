@@ -5,10 +5,7 @@
   perSystem = { pkgs, system, ... }: {
     _module.args.pkgs = (import inputs.nixpkgs {
       inherit system;
-      config = {
-        allowUnfree = true;
-        permittedInsecurePackages = [ "nexusmods-app-0.21.1" ];
-      };
+      config = { allowUnfree = true; };
 
       overlays = [
         (final: prev: {
