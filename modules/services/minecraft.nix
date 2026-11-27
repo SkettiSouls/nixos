@@ -104,6 +104,9 @@
                 level-type="rwg";
                 motd = "[GTNH] I'm greggin' my shit, I got tech on my shit";
                 server-port = 25570;
+                extra-options = {
+                  pause-when-empty-seconds = 1800;
+                };
               };
             };
           };
