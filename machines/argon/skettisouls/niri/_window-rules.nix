@@ -27,7 +27,7 @@ in
     open-maximized = true;
     open-on-workspace = "22-Chat";
 
-    matches = [{ at-startup = true; title = "(?i)discord"; }];
+    matches = [{ at-startup = true; title = "(?i)discord|gajim"; }];
   }
   {
     open-on-workspace = "13-Steam";
@@ -61,6 +61,7 @@ in
     matches = [
       { app-id = "(?i)keepassxc$"; }
       { app-id = "^org\.gnome\.World\.Secrets$"; }
+      { title = "(?i)discord|gajim"; }
     ];
   }
   # Draw a red border around captured windows

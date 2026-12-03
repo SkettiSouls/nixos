@@ -12,6 +12,7 @@ in
       regolith.rebuild
 
       keepassxc
+      gajim
 
       # Gaming
       bolt-launcher

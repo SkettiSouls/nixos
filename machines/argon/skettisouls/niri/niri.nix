@@ -114,6 +114,7 @@ let
           "keepassxc"
           "brave"
           "discord"
+          "gajim"
           "steam"
           [ "kitty" "--app-id" "pulsemixer" "pulsemixer" ]
           "easyeffects"
