@@ -78,20 +78,35 @@ let
           mouse.accel-profile = "flat";
         };
 
-        outputs."HDMI-A-1" = {
-          transform = "normal";
-          mode = "1920x1080@60.000000";
-          position = _: {
-            props.x = 0;
-            props.y = 0;
+        outputs = {
+          "DP-3" = {
+            focus-at-startup = _: {};
+            transform = "normal";
+            mode = "2560x1440";
+            scale = 1.25;
+            position = _: {
+              props.x = 0;
+              props.y = 0;
+            };
+          };
+
+          "HDMI-A-1" = {
+            transform = "normal";
+            mode = "1920x1080@60.000";
+            position = _: {
+              props.x = -1920;
+              props.y = 0;
+            };
           };
         };
 
         workspaces = {
-          "1-Browser" = _: {};
-          "2-Chat" = _: {};
-          "3-Gaming" = _: {};
-          "4-Audio" = _: {};
+          "11-Projects" = _: {};
+          "12-Mixed"    = _: {};
+          "13-Steam"    = _: {};
+          "21-Media"    = { "open-on-output" = "HDMI-A-1"; };
+          "22-Chat"     = { "open-on-output" = "HDMI-A-1"; };
+          "23-System"   = { "open-on-output" = "HDMI-A-1"; };
         };
 
         spawn-at-startup = [
@@ -102,6 +117,8 @@ let
           "steam"
           [ "kitty" "--app-id" "pulsemixer" "pulsemixer" ]
           "easyeffects"
+          # This should move the keepassxc unlock popup to 1:1
+          [ "niri" "msg" "action" "move-window-to-workspace" "11-Projects" ]
         ];
       };
     };

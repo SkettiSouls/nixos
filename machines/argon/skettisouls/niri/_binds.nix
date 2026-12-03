@@ -14,22 +14,49 @@ let
     fi
   '';
 
+  swapBrowserMonitor = pkgs.writeShellScript "swap-browser-monitor.sh" ''
+    regex="brave|firefox|qutebrowser|nyxt|luakit"
+    info=$(niri msg windows | grep -i -C 3 -E "$regex" | grep -e "Window ID" -e "Workspace ID")
+
+    workspace="''${info##*: }"
+    window="''${info%%:*}"
+    window="''${window#''${window%?}}"
+
+    if [ "$workspace" -eq 4 ] || [ "$workspace" -eq 5 ] || [ "$workspace" -eq 6 ]; then
+      niri msg action move-window-to-workspace --window-id "$window" 11-Projects
+      niri msg action focus-window --id "$window"
+    else
+      niri msg action move-window-to-workspace --window-id "$window" 21-Media
+      niri msg action focus-window --id "$window"
+      niri msg action focus-window-previous
+    fi
+  '';
+
   bindWorkspaces = mod: action:
     listToAttrs'
       (map
       (i: { "${mod}+${toString i}".${action} = i; })
       (lib.range 1 9));
 
-    bindActions = attr:
-      lib.mapAttrs
-      (_: v:
-        if lib.isString v
-        then { "${v}" = _: {}; }
-        else v)
-      attr;
+  bindActions = attr:
+    lib.mapAttrs
+    (_: v:
+      if lib.isString v
+      then { "${v}" = _: {}; }
+      else v)
+    attr;
 in lib.mkMerge [
-  (bindWorkspaces "Mod" "focus-workspace")
   (bindWorkspaces "Mod+Shift" "move-column-to-workspace")
+  (bindWorkspaces "Mod" "focus-workspace" //
+  {
+    "Mod+1".focus-workspace = "11-Projects";
+    "Mod+2".focus-workspace = "12-Mixed";
+    "Mod+3".focus-workspace = "13-Steam";
+
+    "Mod+Ctrl+1".focus-workspace = "21-Media";
+    "Mod+Ctrl+2".focus-workspace = "22-Chat";
+    "Mod+Ctrl+3".focus-workspace = "23-System";
+  })
   {
     # Spawners
     "Mod+Shift+Return" = _: {
@@ -65,6 +92,11 @@ in lib.mkMerge [
     "Mod+Alt+B" = _: {
       content.spawn-sh = "bluetoothctl disconnect 80:C3:BA:3F:EB:B9";
       props.hotkey-overlay-title = "Disconnect headset: Momentum 4";
+    };
+
+    "Mod+Ctrl+B" = _: {
+      content.spawn-sh = "${swapBrowserMonitor}";
+      props.hotkey-overlay-title = "Swap monitor for: `brave`";
     };
 
     # TODO 1: get default browser

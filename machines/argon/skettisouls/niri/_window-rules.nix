@@ -1,7 +1,7 @@
 # Niri Window Rule Config
+# Coordinates: <monitor>:<workspace>; e.g. 1:2 == primary monitor, second workspace (22-Mixed)
 let
-  # Match on all app-ids spawned at startup
-  catchWindows = map (regex: { at-startup = true; app-id = regex; });
+  matchStartupIds = regex: [{ at-startup = true; app-id = regex; }];
 in
 [
   # Startup windows don't take focus
@@ -14,52 +14,40 @@ in
     clip-to-geometry = true;
     geometry-corner-radius = [ 6. 6. 6. 6. ];
   }
-  # Open browsers on workspace 1 at startup
+  # Open browsers at 2:1 on startup
   {
     open-focused = true;
     open-maximized = true;
-    open-on-workspace = "1-Browser";
+    open-on-workspace = "11-Projects";
 
-    matches = catchWindows [
-      "(?i)nyxt"
-      "(?i)brave"
-      "(?i)luakit"
-      "(?i)firefox"
-      ''org\.qutebrowser\.qutebrowser''
-    ];
+    matches = matchStartupIds "(?i)brave|firefox|qutebrowser|nyxt|luakit";
   }
-  # Open discord clients on workspace 2 at startup
+  # Open chat clients at 2:2 on startup
   {
     open-maximized = true;
-    open-on-workspace = "2-Chat";
+    open-on-workspace = "22-Chat";
 
-    matches = catchWindows [
-      "(?i)discord"
-      "(?i)vesktop"
-      "(?i)dorion"
-    ] ++ [{ at-startup = true; title = "(?i)discord"; }]; # Catch-all
+    matches = [{ at-startup = true; title = "(?i)discord"; }];
   }
   {
-    open-on-workspace = "3-Gaming";
+    open-on-workspace = "13-Steam";
 
     # Will match on proton games (appid is `steam_app_<ID>`),
     # but not native games (appid is set by the game itself).
     matches = [{ app-id = "^steam"; }];
     excludes = [{ app-id = "steam"; title = "^notificationtoasts_\\d+_desktop$"; }];
   }
-  # Open audio software on workspace 4 at startup
+  # Open system software at 2:3 on startup
   {
-    open-on-workspace = "4-Audio";
+    open-on-workspace = "23-System";
 
-    matches = catchWindows [
-      "pulsemixer"
-      ''com\.github\.wwmm\.easyeffects''
+    matches = matchStartupIds "(?i)pulsemixer|easyeffects" ++ [
+      {
+        at-startup = true;
+        is-floating = false;
+        app-id = "(?i)keepassxc$";
+      }
     ];
-  }
-  # Work around WezTerm's initial configure bug by setting an empty default-column-width
-  {
-    default-column-width = _: {};
-    matches = [{ app-id = "^org\.wezfurlong\.wezterm$"; }];
   }
   # Open the Firefox picture-in-picture player as floating by default
   {
@@ -71,7 +59,7 @@ in
     block-out-from = "screen-capture";
 
     matches = [
-      { app-id = "^org\.keepassxc\.KeePassXC$"; }
+      { app-id = "(?i)keepassxc$"; }
       { app-id = "^org\.gnome\.World\.Secrets$"; }
     ];
   }
