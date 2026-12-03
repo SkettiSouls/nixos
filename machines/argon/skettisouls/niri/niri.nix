@@ -111,15 +111,13 @@ let
 
         spawn-at-startup = [
           [ "bash" "-c" ". <(niri completions bash)" ]
-          "keepassxc"
           "brave"
           "discord"
           "gajim"
           "steam"
           [ "kitty" "--app-id" "pulsemixer" "pulsemixer" ]
           "easyeffects"
-          # This should move the keepassxc unlock popup to 1:1
-          [ "niri" "msg" "action" "move-window-to-workspace" "11-Projects" ]
+          "keepassxc"
         ];
       };
     };

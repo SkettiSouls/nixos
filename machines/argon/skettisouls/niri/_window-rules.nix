@@ -41,13 +41,7 @@ in
   {
     open-on-workspace = "23-System";
 
-    matches = matchStartupIds "(?i)pulsemixer|easyeffects" ++ [
-      {
-        at-startup = true;
-        is-floating = false;
-        app-id = "(?i)keepassxc$";
-      }
-    ];
+    matches = matchStartupIds "(?i)pulsemixer|easyeffects";
   }
   # Open the Firefox picture-in-picture player as floating by default
   {
