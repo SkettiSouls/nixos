@@ -20,7 +20,7 @@ let
 
     workspace="''${info##*: }"
     window="''${info%%:*}"
-    window="''${window#''${window%?}}"
+    window="''${window#Window ID }"
 
     if [ "$workspace" -eq 4 ] || [ "$workspace" -eq 5 ] || [ "$workspace" -eq 6 ]; then
       niri msg action move-window-to-workspace --window-id "$window" 11-Projects
